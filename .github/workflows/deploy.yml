@@ -1,0 +1,71 @@
+# This repo holds no site files. Every run builds saitec/folio-2026 in time mode and ships it to Pages.
+# Runs on push, by hand (Actions -> Build and deploy -> Run workflow), and once a day so it follows folio's main.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      folio_ref:
+        description: folio-2026 branch, tag or commit to build
+        default: main
+  schedule:
+    - cron: '30 2 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # folio-2026 is public, so the default token can read it. No secrets needed.
+      - uses: actions/checkout@v4
+        with:
+          repository: saitec/folio-2026
+          ref: ${{ inputs.folio_ref || 'main' }}
+          path: folio
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: folio/package-lock.json
+
+      - name: Install
+        working-directory: folio
+        run: npm ci --force
+
+      - name: Build the booking site
+        working-directory: folio
+        env:
+          # Set to time.5aitec.com once its DNS points at GitHub Pages. Empty keeps saitec.github.io/time.
+          TIME_DOMAIN: ''
+        run: |
+          cp .env.example .env
+          npm run build:time
+          cp license.md dist/LICENSE.md
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: folio/dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

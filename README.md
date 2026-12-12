@@ -57,7 +57,7 @@
           │  npm run build:time      same code, time mode:
           │                          one ring, one pane, only the clock zone
           ▼
-   saitec/time  ──────────────▶  time.5aitec.com
+   github actions in saitec/time  ──────────────▶  saitec.github.io/time
           │
           ├─ the pane         my clock, yours, when we overlap
           ├─ the calendar     my real Google Calendar slots
@@ -67,8 +67,12 @@
 ```
 
 The slots come straight from my Google Calendar.
-The source lives in [saitec/folio-2026](https://github.com/saitec/folio-2026).
-Run `npm run build:time` there and copy `dist/` here.
+This repo holds no site files. The source lives in [saitec/folio-2026](https://github.com/saitec/folio-2026).
+A workflow builds folio's main in time mode and ships it to Pages.
+It runs on every push, once a day, and when you hit **Run workflow** in Actions.
+Want a branch instead of main? Type it in the `folio_ref` box.
+
+When DNS for time.5aitec.com points at GitHub Pages, set `TIME_DOMAIN` in `.github/workflows/deploy.yml` and add the domain in Pages settings.
 
 <sub>In the GIFs the calendar is a stand-in, so no real slots show. On the site it's the live one.</sub>
 
