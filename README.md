@@ -52,7 +52,7 @@
 ## how it comes to life
 
 ```
-   saitec/folio-2026                 the whole folio, a world you drive through
+   saitec/racing-sim                 the whole folio, a world you drive through
           │
           │  npm run build:time      same code, time mode:
           │                          one ring, one pane, only the clock zone
@@ -67,7 +67,7 @@
 ```
 
 The slots come straight from my Google Calendar.
-The source lives in [saitec/folio-2026](https://github.com/saitec/folio-2026).
+The source lives in [saitec/racing-sim](https://github.com/saitec/racing-sim).
 Run `npm run build:time` there and copy `dist/` here.
 
 <sub>In the GIFs the calendar is a stand-in, so no real slots show. On the site it's the live one.</sub>
