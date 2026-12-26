@@ -72,6 +72,8 @@ The slots come straight from my Google Calendar.
 The source lives in [saitec/racing-sim](https://github.com/saitec/racing-sim).
 Run `npm run build:time` there and copy `dist/` here.
 
+**Guides:** [How to change something](CONTRIBUTING.md) · [notes for agents](AGENTS.md) · [whose work we use](THIRD-PARTY.md)
+
 <sub>In the GIFs the calendar is a stand-in, so no real slots show. On the site it's the live one.</sub>
 
 p.s. bring one weird idea.
