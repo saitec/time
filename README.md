@@ -6,6 +6,8 @@
 
 **Drive a tiny car. Grab a slot.**
 
+**Hosted version:** https://time.5aitec.com · copy on GitHub Pages: https://saitec.github.io/time/
+
 <img src="docs/media/pane.gif" alt="The booking pane opens over the world. Sai's face flips through stickers, each with its own line, then I booked it turns into See you soon with faces raining." width="100%" />
 
 </div>
